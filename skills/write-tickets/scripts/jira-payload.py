@@ -194,6 +194,19 @@ def in_fence(lines):
     return flags
 
 
+def in_code(lines):
+    """in_fence, also for a fence inside a run of "> " lines: blocks() reads the quote on its own."""
+    flags, i = in_fence(lines), 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and not flags[j] and QUOTE.match(lines[j]):
+            j += 1
+        if j > i:
+            flags[i:j] = in_fence([QUOTE.sub("", x) for x in lines[i:j]])
+        i = max(j, i + 1)
+    return flags
+
+
 def indent_of(line):
     return len(line) - len(line.lstrip())
 
@@ -394,7 +407,7 @@ def session_refs(text, cfg):
         return []
     lines = text.splitlines()
     kept = [re.sub(r"`[^`]+`|\]\([^)]+\)|\w+://\S+", " ", line)
-            for line, code in zip(lines, in_fence(lines)) if not code]
+            for line, code in zip(lines, in_code(lines)) if not code]
     text = QUARTER.sub(" ", "\n".join(kept))
     return sorted({m.group(0) for m in re.finditer(rf"\b(?:{pattern})\b", text)})
 
@@ -499,7 +512,7 @@ def markdown_refs(path, ref):
         return NUM.sub(lambda n: ref(n.group(0)), m.group(1))
 
     lines = Path(path).read_text().splitlines()
-    for line, code in zip(lines, in_fence(lines)):
+    for line, code in zip(lines, in_code(lines)):
         if not code:
             parts = INLINE.split(line)  # a code span or link is kept, not text that starts like one: "[x] done"
             line = "".join(x if INLINE.fullmatch(x) and x.startswith(("`", "[")) else REFS.sub(sub, x)
