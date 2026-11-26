@@ -501,12 +501,22 @@ def payload(args):
     json.dump(p, sys.stdout, ensure_ascii=False)
 
 
-def wraps(prev, line):
-    """True when line goes on the paragraph of prev, as in join_lines: a code span or link can wrap."""
+def wraps(first, prev, line):
+    """True when line goes on the paragraph that starts at first, as in join_lines and item_lines.
+
+    A code span or link can wrap onto it.
+    """
     text, last = QUOTE.sub("", line), QUOTE.sub("", prev)
     one_line = any(r.match(last) for r in (HEADING, ROW, RULE))  # a block of one line: nothing wraps onto it
-    return bool(QUOTE.match(prev)) == bool(QUOTE.match(line)) and bool(text.strip()) and not one_line and (
-        not is_block_start(text) or wraps_number(text))
+    item = list_item(QUOTE.sub("", first))
+    if item:  # in a list item, a number not indented as its text starts a list: item_lines, item_blocks
+        width = len(item.group(1)) + len(re.match(r"\S+\s", item.group(2)).group(0))
+        number = wraps_number(text) and indent_of(text) > len(item.group(1)) and (
+            len(text[:indent_of(text)].expandtabs(4)) >= width)
+    else:
+        number = wraps_number(text)
+    return bool(QUOTE.match(prev)) == bool(QUOTE.match(line)) and bool(last.strip() and text.strip()) and (
+        not one_line and (not is_block_start(text) or number))
 
 
 def markdown_refs(path, ref):
@@ -522,7 +532,7 @@ def markdown_refs(path, ref):
     code, i = in_code(lines), 0
     while i < len(lines):
         j = i + 1
-        while not code[i] and j < len(lines) and not code[j] and wraps(lines[j - 1], lines[j]):
+        while not code[i] and j < len(lines) and not code[j] and wraps(lines[i], lines[j - 1], lines[j]):
             j += 1
         text = "\n".join(lines[i:j])
         if not code[i]:
