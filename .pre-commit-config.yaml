@@ -24,6 +24,8 @@ repos:
     hooks:
       - id: commitlint
         stages: [commit-msg]
+        # Same as the hook's own language; Renovate extracts additional_dependencies only when it is set.
+        language: node
         additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
 
   - repo: local
