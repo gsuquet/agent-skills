@@ -502,6 +502,14 @@ def payload(args):
     json.dump(p, sys.stdout, ensure_ascii=False)
 
 
+def wraps(prev, line):
+    """True when line goes on the paragraph of prev, as in join_lines: a code span or link can wrap."""
+    text, last = QUOTE.sub("", line), QUOTE.sub("", prev)
+    one_line = any(r.match(last) for r in (HEADING, ROW, RULE))  # a block of one line: nothing wraps onto it
+    return bool(QUOTE.match(prev)) == bool(QUOTE.match(line)) and bool(text.strip()) and not one_line and (
+        not is_block_start(text) or wraps_number(text))
+
+
 def markdown_refs(path, ref):
     """The Markdown body with each "ticket NN" outside code and links replaced by ref(NN)."""
     out, found = [], False
@@ -512,12 +520,19 @@ def markdown_refs(path, ref):
         return NUM.sub(lambda n: ref(n.group(0)), m.group(1))
 
     lines = Path(path).read_text().splitlines()
-    for line, code in zip(lines, in_code(lines)):
-        if not code:
-            parts = INLINE.split(line)  # a code span or link is kept, not text that starts like one: "[x] done"
-            line = "".join(x if INLINE.fullmatch(x) and x.startswith(("`", "[")) else REFS.sub(sub, x)
+    code, i = in_code(lines), 0
+    while i < len(lines):
+        j = i + 1
+        while not code[i] and j < len(lines) and not code[j] and wraps(lines[j - 1], lines[j]):
+            j += 1
+        text = "\n".join(lines[i:j])
+        if not code[i]:
+            parts = INLINE.split(text)  # a code span or link is kept, not text that starts like one: "[x] done"
+            # REFS needs a space and ref() gives no newline: the lines stay as they are.
+            text = "".join(x if INLINE.fullmatch(x) and x.startswith(("`", "[")) else REFS.sub(sub, x)
                            for x in parts)
-        out.append(line)
+        out += text.split("\n")
+        i = j
     return "\n".join(out) + "\n" if found else ""
 
 
