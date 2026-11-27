@@ -202,9 +202,17 @@ def in_code(lines):
         while j < len(lines) and not flags[j] and QUOTE.match(lines[j]):
             j += 1
         if j > i:
-            flags[i:j] = in_fence([QUOTE.sub("", x) for x in lines[i:j]])
+            flags[i:j] = in_code([QUOTE.sub("", x) for x in lines[i:j]])  # a quote can hold a quote
         i = max(j, i + 1)
     return flags
+
+
+def unquote(line):
+    """The text of line without its "> " markers, and how many there were."""
+    depth = 0
+    while QUOTE.match(line):
+        line, depth = QUOTE.sub("", line), depth + 1
+    return line, depth
 
 
 def indent_of(line):
@@ -506,16 +514,16 @@ def wraps(first, prev, line):
 
     A code span or link can wrap onto it.
     """
-    text, last = QUOTE.sub("", line), QUOTE.sub("", prev)
+    (text, depth), (last, last_depth) = unquote(line), unquote(prev)
     one_line = any(r.match(last) for r in (HEADING, ROW, RULE))  # a block of one line: nothing wraps onto it
-    item = list_item(QUOTE.sub("", first))
+    item = list_item(unquote(first)[0])
     if item:  # in a list item, a number not indented as its text starts a list: item_lines, item_blocks
         width = len(item.group(1)) + len(re.match(r"\S+\s", item.group(2)).group(0))
         number = wraps_number(text) and indent_of(text) > len(item.group(1)) and (
             len(text[:indent_of(text)].expandtabs(4)) >= width)
     else:
         number = wraps_number(text)
-    return bool(QUOTE.match(prev)) == bool(QUOTE.match(line)) and bool(last.strip() and text.strip()) and (
+    return depth == last_depth and bool(last.strip() and text.strip()) and (
         not one_line and (not is_block_start(text) or number))
 
 
