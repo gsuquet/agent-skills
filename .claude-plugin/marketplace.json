@@ -39,6 +39,15 @@
       ]
     },
     {
+      "name": "improve-docs",
+      "source": "./",
+      "description": "Audit, improve or restructure existing docs for human readers the Diátaxis way - classify each part as tutorial, how-to, reference or explanation, find content of the wrong type and text a diagram can replace, then fix one thing at a time. Use when the user asks to audit, improve or restructure docs, or to apply Diátaxis to them. Not for writing a new doc.",
+      "version": "0.1.0",
+      "skills": [
+        "./skills/improve-docs"
+      ]
+    },
+    {
       "name": "interview",
       "source": "./",
       "description": "Interview the user in rounds of numbered questions, each with a recommended answer, until every decision of a plan, design or idea is settled, then end with a decision summary and wait for confirmation. Use only when the user asks to be grilled or interviewed, or to stress-test or challenge a plan, design or decision. Do not start it on your own for a task that merely needs planning.",
@@ -68,8 +77,8 @@
     {
       "name": "write-docs",
       "source": "./",
-      "description": "Write or update a technical doc for human readers from a fixed template - README, how-to, tutorial, reference, concept, runbook, or an RFC with the ADR generated from it once accepted. Use when the user asks to document something, write one of these docs, propose a design or record a technical decision. Not for text agents read or for PR/MR bodies.",
-      "version": "0.3.0",
+      "description": "Write or update a technical doc for human readers from a fixed template - README, how-to, tutorial, reference, explanation, runbook, or an RFC with the ADR generated from it once accepted. Use when the user asks to document something, write one of these docs, propose a design or record a technical decision. Not for text agents read or for PR/MR bodies.",
+      "version": "0.4.0",
       "skills": [
         "./skills/write-docs"
       ]
