@@ -14,6 +14,7 @@ Agent skills in the [Agent Skills](https://agentskills.io) format, one folder pe
 | [`describe-change`](skills/describe-change/SKILL.md) | write a PR or MR body |
 | [`write-tickets`](skills/write-tickets/SKILL.md) | split work into tickets on GitHub, GitLab or Jira |
 | [`write-docs`](skills/write-docs/SKILL.md) | write human docs, RFCs and ADRs |
+| [`improve-docs`](skills/improve-docs/SKILL.md) | audit, improve or restructure docs the Diátaxis way |
 | [`write-for-agents`](skills/write-for-agents/SKILL.md) | write anything an agent reads |
 | [`write-skill`](skills/write-skill/SKILL.md) | add or change a skill in this repository |
 | [`handoff`](skills/handoff/SKILL.md) | hand a session over to another agent |

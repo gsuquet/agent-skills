@@ -1,10 +1,10 @@
-# Concept template
+# Explanation template
 
 Replace each `<...>` field with text that follows its rule. Delete a section marked *optional*
 when it does not apply; keep every other section, in this order.
 
 ````markdown
-# <name of the concept>
+# About <topic>
 
 <2 or 3 sentences: what it is, and why the reader needs to understand it>
 
@@ -22,7 +22,7 @@ when it does not apply; keep every other section, in this order.
 
 ## Related
 
-- <link to the how-to and reference docs that put this concept to work>
+- <link to the how-to and reference docs that put this topic to work>
 ````
 
 - No steps: a task belongs in a how-to.

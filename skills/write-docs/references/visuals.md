@@ -1,17 +1,36 @@
 # Visuals
 
-A visual replaces text. Add one only when it answers one question that a sentence of 25 words or
-fewer does not, then delete the text it replaces.
+A visual replaces text wherever it can. Search every doc for text a visual can replace; keep the
+text only when a sentence of 25 words or fewer answers the same question. Delete the text a visual
+replaces.
 
 ## Steps
 
-1. **Pick.** Find the content in the table and take its visual. Done when you can write the one
-   question the visual answers.
-2. **Draw.** Apply the colors, the legend and the limits below. Done when the source is written.
-3. **Caption.** Under the visual, write one paragraph that states the takeaway (what the reader
+1. **Find.** Read the doc paragraph by paragraph, and mark as a candidate each passage of the
+   [candidate table](#candidates-by-type) and each paragraph or list that names three or more parts,
+   steps, states or options and how they relate. Done when every passage is marked candidate or not.
+2. **Pick.** For each candidate, take the visual its row names, or find its content in
+   [Visual by content](#visual-by-content). Write the one question the visual answers; when a
+   sentence of 25 words or fewer answers it, write that sentence instead. Done when every candidate
+   has a visual or a sentence.
+3. **Draw.** Apply the colors, the legend and the limits below. Done when the source is written.
+4. **Caption.** Under the visual, write one paragraph that states the takeaway (what the reader
    concludes, not what the picture shows), then the legend line. Done when both are there.
-4. **Render and look.** Follow [Render and look](#render-and-look). Done when every visual was
+5. **Render and look.** Follow [Render and look](#render-and-look). Done when every visual was
    opened as an image, or is reported as not rendered.
+
+## Candidates by type
+
+| Type | Look for | Visual |
+|---|---|---|
+| README | what the repository is and what it talks to | flowchart at C4 context level |
+| tutorial | what the reader will have built, shown in the opening | flowchart of the end result |
+| how-to | steps that fork on a condition, or the reader's judgement | flowchart of the decisions |
+| how-to | a task that spans several systems | sequence |
+| reference | entries that share fields, a data model, a field with states | table, ER diagram, state diagram |
+| explanation | how the parts interact, why the design changed, alternatives | flowchart, sequence, before and after, options table |
+| runbook | the diagnosis of each alert, incident management, escalation | flowchart of the decisions |
+| RFC | the change, the options | before and after, options table |
 
 ## Visual by content
 

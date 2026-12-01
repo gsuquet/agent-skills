@@ -12,13 +12,15 @@ The script cannot check these. Mark each item pass or fail; every item must pass
 
 ## Order
 
-- [ ] RFC, ADR and concept: the decision, or the answer the reader came for, is on the first screen.
+- [ ] RFC, ADR and explanation: the decision, or the answer the reader came for, is on the first screen.
 - [ ] Each piece of evidence, work package and design detail is one line and a link that was opened
       or created.
 - [ ] Decision history (dates of sub-decisions, earlier drafts) is left to Git.
 
 ## Visuals
 
+- [ ] Each passage the Find step of `references/visuals.md` marked is a visual, or a sentence of 25
+      words or fewer answers its question.
 - [ ] Each visual answers one question, and no sentence of 25 words or fewer answers it.
 - [ ] Each state, class, ER, Gantt, architecture, D2, SVG or Excalidraw diagram meets the node, edge
       and label limits of a flowchart, counted by hand.

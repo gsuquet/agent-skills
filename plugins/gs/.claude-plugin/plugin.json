@@ -1,6 +1,6 @@
 {
   "name": "gs",
-  "version": "1.0.0+ec2f83f6",
+  "version": "1.0.0+18315155",
   "description": "Every skill of this repository, each as a plugin with its own version.",
   "author": {
     "name": "Gabriel Suquet",
@@ -10,6 +10,7 @@
     "describe-change",
     "diagnose",
     "handoff",
+    "improve-docs",
     "interview",
     "orchestrate",
     "run-retro",
