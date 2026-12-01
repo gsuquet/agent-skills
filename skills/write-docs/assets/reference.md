@@ -26,4 +26,4 @@ Replace each `<...>` field with text that follows its rule. Repeat the entry gro
 - Every entry has the same shape; list every entry, not a selection.
 - When a generator exists (`--help`, OpenAPI, terraform-docs), generate the reference and link the
   command that regenerates it.
-- No steps and no explanations: link the how-to and the concept doc.
+- No steps and no explanations: link the how-to and the explanation.

@@ -2,7 +2,8 @@
 
 Read this at step 2 when the type table matches no row or two rows. Each type answers one reader
 need. Find the reader's situation in the boundary table first; read a type section when the table
-row still leaves a doubt.
+row still leaves a doubt. When neither decides, apply the compass of
+[diataxis.md](diataxis.md#compass).
 
 ## Boundaries
 
@@ -10,22 +11,22 @@ row still leaves a doubt.
 |---|---|---|
 | "document how to deploy X" for someone new to X | tutorial | the reader learns; a working result matters more than their own goal |
 | "document how to deploy X" for the team that runs X | how-to | the reader knows X and has a goal |
-| "document how to deploy X" when X is down | runbook | the reader responds to a symptom, under time pressure |
+| "document how to deploy X" when X is down | runbook | the reader responds to a symptom, under time pressure: a Known issues entry of the runbook of X |
 | "document the config of X" | reference | the reader looks up a key; there is no task |
-| "document the architecture of X" | concept | the reader wants to understand; there is no task |
+| "document the architecture of X" | explanation | the reader wants to understand; there is no task |
 | "document why we chose X" | RFC | a decision is recorded only through an accepted RFC and its ADR |
 | "write a design doc for X" | RFC | a design that others must agree on is a proposal |
-| "update the README" with a long procedure | how-to | the README keeps the quick start and links the how-to |
+| "update the README" with a procedure only some readers need | how-to | the README keeps install, configure and run, and links the how-to |
 
 When the request needs two types (for example a tutorial and the reference of the flags it uses),
 write two docs that link to each other.
 
 ## README
 
-The landing page of a repository or folder. It answers "what is this, and how do I start?" in
-under a minute. It holds the quick start, the most common tasks and links. It never holds a long
-procedure, an architecture explanation or a full option list: those go to a how-to, a concept and a
-reference it links.
+The front page of a repository: what it is, who it is for, and how to install, configure, run and
+troubleshoot it, then links to every other doc. It never holds an architecture explanation or a
+full option list: those go to an explanation and a reference it links. The README of a docs folder
+is a landing page instead: one line per doc it holds, as `improve-docs` describes.
 
 ## Tutorial
 
@@ -45,7 +46,7 @@ Facts to look up, complete and in the same shape for every entry: commands, flag
 fields, limits, defaults. Its structure mirrors the thing it describes. It is generated when a
 generator exists. It never holds steps or opinions.
 
-## Concept
+## Explanation
 
 An explanation: how something works and why it is built this way, with the trade-offs and the
 history that matter. The reader reads it away from the keyboard. It links ADRs for the decisions
@@ -53,10 +54,11 @@ and how-tos for the tasks, and holds neither.
 
 ## Runbook
 
-The response to one alert or symptom in a running system, written for an on-call engineer who did
-not build the system. It goes from what they see to a recovered service: symptoms, impact,
-read-only diagnosis, mitigations, rollback, escalation, verification. One runbook per alert. It
-differs from a how-to in its trigger (an alert, not a goal) and in its reader (under pressure).
+The operations manual of one running system, for an on-call engineer who did not build it: who
+does what, routine procedures, one Known issues entry per alert (symptoms, impact, read-only
+diagnosis, mitigations, rollback, verification), backup and recovery, incident management and
+escalation. One runbook per system. It differs from a how-to in its reader (on call, under
+pressure) and in gathering every task of one system in one place.
 
 ## RFC and ADR
 

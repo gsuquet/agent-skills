@@ -36,8 +36,8 @@ when it does not apply; keep every other section, in this order.
 
 ## Related
 
-- <link to the concept or reference doc a reader needs next>
+- <link to the explanation or reference doc a reader needs next>
 ````
 
 - One task per how-to. More than 10 steps: split it into two how-tos.
-- Explain nothing beyond one sentence per step: link the concept doc instead.
+- Explain nothing beyond one sentence per step: link the explanation instead.

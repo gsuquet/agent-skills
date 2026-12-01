@@ -35,7 +35,7 @@ Time: <minutes the whole tutorial takes, measured on a clean run> minutes.
 
 ## Next steps
 
-- <link to a how-to for real use, then to a concept doc for depth>
+- <link to a how-to for real use, then to an explanation for depth>
 ````
 
 - One path, no choices: pick the option for the reader and keep the others out.

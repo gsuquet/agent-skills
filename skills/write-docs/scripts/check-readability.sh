@@ -5,10 +5,10 @@ set -euo pipefail
 # Word limits by type. Fenced blocks, front matter, HTML comments and link targets do not count.
 MAX_WORDS_RFC=1500
 MAX_WORDS_ADR=400
-MAX_WORDS_CONCEPT=800
+MAX_WORDS_EXPLANATION=800
 MAX_WORDS_HOW_TO=600
-MAX_WORDS_RUNBOOK=600
-MAX_WORDS_README=500
+MAX_WORDS_RUNBOOK=2000
+MAX_WORDS_README=1000
 MAX_WORDS_STUDY_INDEX=600
 # Diagrams per document.
 MAX_DIAGRAMS_RFC=6
@@ -33,13 +33,13 @@ Usage: check-readability.sh --type <type> [--allow-code <regex>]... <file>...
 Checks Markdown documents, whatever their template, against the readability limits. Prints one
 "file:line: rule: message" line per finding on stderr, or one "ok" line per file on stdout.
 
-Types: rfc, adr, concept, how-to, runbook, readme, study-index, reference, tutorial, other.
+Types: rfc, adr, explanation (alias: concept), how-to, runbook, readme, study-index, reference, tutorial, other.
 
   word-limit         words outside fenced blocks, front matter, HTML comments and link targets;
                      prose, headings, tables and the metadata list count. In the RFC template of
                      this skill, ## Decision and the "- YYYY-MM-DD URL" lines of
                      ## Implementation do not. Max:
-                       rfc ${MAX_WORDS_RFC}, adr ${MAX_WORDS_ADR}, concept ${MAX_WORDS_CONCEPT}, how-to ${MAX_WORDS_HOW_TO}, runbook ${MAX_WORDS_RUNBOOK},
+                       rfc ${MAX_WORDS_RFC}, adr ${MAX_WORDS_ADR}, explanation ${MAX_WORDS_EXPLANATION}, how-to ${MAX_WORDS_HOW_TO}, runbook ${MAX_WORDS_RUNBOOK},
                        readme ${MAX_WORDS_README}, study-index ${MAX_WORDS_STUDY_INDEX}; reference, tutorial, other: no limit
   diagram-count      diagrams in the document, max: rfc ${MAX_DIAGRAMS_RFC}, adr ${MAX_DIAGRAMS_ADR}; others: no limit. A diagram
                      is a mermaid, d2, plantuml or dot block, or a local .svg or .excalidraw image
@@ -175,7 +175,7 @@ case "${type}" in
         max_words="${MAX_WORDS_ADR}"
         max_diagrams="${MAX_DIAGRAMS_ADR}"
         ;;
-    concept) max_words="${MAX_WORDS_CONCEPT}" ;;
+    explanation | concept) max_words="${MAX_WORDS_EXPLANATION}" ;;
     how-to) max_words="${MAX_WORDS_HOW_TO}" ;;
     runbook) max_words="${MAX_WORDS_RUNBOOK}" ;;
     readme) max_words="${MAX_WORDS_README}" ;;

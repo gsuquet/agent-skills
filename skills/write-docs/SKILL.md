@@ -1,8 +1,8 @@
 ---
 name: write-docs
-description: Write or update a technical doc for human readers from a fixed template - README, how-to, tutorial, reference, concept, runbook, or an RFC with the ADR generated from it once accepted. Use when the user asks to document something, write one of these docs, propose a design or record a technical decision. Not for text agents read or for PR/MR bodies.
+description: Write or update a technical doc for human readers from a fixed template - README, how-to, tutorial, reference, explanation, runbook, or an RFC with the ADR generated from it once accepted. Use when the user asks to document something, write one of these docs, propose a design or record a technical decision. Not for text agents read or for PR/MR bodies.
 metadata:
-  version: 0.3.0
+  version: 0.4.0
 ---
 
 # Write docs
@@ -14,8 +14,9 @@ its readers look.
 
 1. **Scope.** When agents read the text (AGENTS.md, CLAUDE.md, a skill, a doc reached from one),
    follow [write-for-agents](../write-for-agents/SKILL.md) instead and stop. When the text is a
-   PR/MR body, follow [describe-change](../describe-change/SKILL.md) instead and stop. Done when
-   humans read the doc.
+   PR/MR body, follow [describe-change](../describe-change/SKILL.md) instead and stop. When the user
+   asks to audit, improve or restructure existing docs rather than write one, follow
+   [improve-docs](../improve-docs/SKILL.md) instead and stop. Done when humans read the doc.
 2. **Pick the type.** Go down the table; the first row that matches what the reader needs picks
    the type. When no row matches, or the request fits two rows, read
    [references/doc-types.md](references/doc-types.md). When it still does not decide, ask the user
@@ -25,12 +26,12 @@ its readers look.
    | The reader needs to | Type | Template |
    |---|---|---|
    | decide on a change that is one-way or breaks more than what it changes, or record a decision | RFC | [assets/rfc.md](assets/rfc.md) |
-   | bring a running system back after an alert or a symptom | runbook | [assets/runbook.md](assets/runbook.md) |
+   | operate a running system, or bring it back after an alert or a symptom | runbook | [assets/runbook.md](assets/runbook.md) |
    | find out what a repository or folder is, and start using it | README | [assets/readme.md](assets/readme.md) |
    | learn by doing, new to the subject, along one guided path | tutorial | [assets/tutorial.md](assets/tutorial.md) |
    | complete one task they already understand | how-to | [assets/how-to.md](assets/how-to.md) |
    | look up exact facts: commands, flags, fields, defaults, limits | reference | [assets/reference.md](assets/reference.md) |
-   | understand how or why something works, with no task to do | concept | [assets/concept.md](assets/concept.md) |
+   | understand how or why something works, with no task to do | explanation | [assets/explanation.md](assets/explanation.md) |
 
    An ADR is never written directly: a request for one is an RFC (see [RFC](#rfc)).
 3. **Place it.** Done when the path is chosen.
@@ -51,8 +52,9 @@ its readers look.
    - When a doc of the same type and subject exists, the path is that doc: update it.
 
    For an RFC, the steps of [RFC](#rfc) replace steps 4 and 5.
-4. **Write.** Read the template and fill it exactly into the path. Apply
-   [Readability](#readability). Run each command the doc shows when it is read-only, and use its
+4. **Write.** Read the template and fill it exactly into the path. For a tutorial, how-to,
+   reference or explanation, also read its section of [references/diataxis.md](references/diataxis.md)
+   and follow it. Apply [Readability](#readability). Run each command the doc shows when it is read-only, and use its
    real output with secrets replaced by `<REDACTED>`; mark each command you did not run `(untested)`. Done when no `<...>` placeholder is
    left and the doc passes the [readability gate](#readability).
 5. **Finish.** When the doc fails the readability gate, go back to step 4. Link the doc from the
@@ -63,8 +65,8 @@ its readers look.
 
 Decisions come first, each fact is written once, and a visual replaces text.
 
-- **Visuals.** Before you draw or change a visual, read
-  [references/visuals.md](references/visuals.md).
+- **Visuals.** On every doc you write or update, read
+  [references/visuals.md](references/visuals.md) and follow its steps.
 - **Detail.** The doc keeps one line and a link for each: evidence goes to the study, work packages
   to the tracker, implementation design to a design page. When that place does not exist, ask the
   user where the detail goes: never write a link you did not open or create. A doc longer than its
@@ -139,5 +141,5 @@ the lifecycle is shaped this way, or wants to change it.
 - An accepted RFC changes only through Implementation links and `supersede.sh`. Any other change
   is a new RFC that supersedes it.
 - Push review fixes to an RFC as new commits: a rebase or a force-push erases the review history.
-- One doc, one type: steps found in a concept doc, or tables in a tutorial, move to a how-to or a
+- One doc, one type: steps found in an explanation, or tables in a tutorial, move to a how-to or a
   reference that the doc links to.
