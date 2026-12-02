@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>gsuquet/renovate:renovate-default"
+  ],
+  "packageRules": [
+    {
+      "description": "Disabled until the runner's Renovate version reads '# frozen:' comments: the one it runs takes the pinned SHAs as versions and proposes downgrades and SHA-to-tag swaps.",
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "matchDepTypes": [
+        "repository"
+      ],
+      "enabled": false
+    }
+  ]
+}

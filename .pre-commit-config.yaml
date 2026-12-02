@@ -26,6 +26,8 @@ repos:
         # Without a version, nodeenv installs "latest", a Node alpha that it cannot parse.
         language_version: 24.22.0
         stages: [commit-msg]
+        # Same as the hook's own language; Renovate extracts additional_dependencies only when it is set.
+        language: node
         additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
 
   - repo: local
