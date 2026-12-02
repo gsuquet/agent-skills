@@ -194,6 +194,27 @@ def in_fence(lines):
     return flags
 
 
+def in_code(lines):
+    """in_fence, also for a fence inside a run of "> " lines: blocks() reads the quote on its own."""
+    flags, i = in_fence(lines), 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and not flags[j] and QUOTE.match(lines[j]):
+            j += 1
+        if j > i:
+            flags[i:j] = in_code([QUOTE.sub("", x) for x in lines[i:j]])  # a quote can hold a quote
+        i = max(j, i + 1)
+    return flags
+
+
+def unquote(line):
+    """The text of line without its "> " markers, and how many there were."""
+    depth = 0
+    while QUOTE.match(line):
+        line, depth = QUOTE.sub("", line), depth + 1
+    return line, depth
+
+
 def indent_of(line):
     return len(line) - len(line.lstrip())
 
@@ -394,7 +415,7 @@ def session_refs(text, cfg):
         return []
     lines = text.splitlines()
     kept = [re.sub(r"`[^`]+`|\]\([^)]+\)|\w+://\S+", " ", line)
-            for line, code in zip(lines, in_fence(lines)) if not code]
+            for line, code in zip(lines, in_code(lines)) if not code]
     text = QUARTER.sub(" ", "\n".join(kept))
     return sorted({m.group(0) for m in re.finditer(rf"\b(?:{pattern})\b", text)})
 
@@ -435,12 +456,11 @@ def body_lines(path, cfg):
     drop = [re.compile(p) for p in cfg.get("dropLines", [])]
     kept = [line for line in lines if not any(p.search(line) for p in drop)]
     out, code = [], in_fence(kept)
-    atx = re.compile(r"(#{1,6})(?:\s|$)")  # not "#123 fixes it"
     for i, line in enumerate(kept):
-        heading = not code[i] and atx.match(line)
+        heading = not code[i] and HEADING.match(line)  # a heading as blocks() sees it, not "#123 fixes it"
         if heading:
             nxt = next((x for x in kept[i + 1:] if x.strip()), None)
-            below = nxt and atx.match(nxt)
+            below = nxt and HEADING.match(nxt)
             if nxt is None or below and len(below.group(1)) <= len(heading.group(1)):
                 continue
         out.append(line)
@@ -489,6 +509,24 @@ def payload(args):
     json.dump(p, sys.stdout, ensure_ascii=False)
 
 
+def wraps(first, prev, line):
+    """True when line goes on the paragraph that starts at first, as in join_lines and item_lines.
+
+    A code span or link can wrap onto it.
+    """
+    (text, depth), (last, last_depth) = unquote(line), unquote(prev)
+    one_line = any(r.match(last) for r in (HEADING, ROW, RULE))  # a block of one line: nothing wraps onto it
+    item = list_item(unquote(first)[0])
+    if item:  # in a list item, a number not indented as its text starts a list: item_lines, item_blocks
+        width = len(item.group(1)) + len(re.match(r"\S+\s", item.group(2)).group(0))
+        number = wraps_number(text) and indent_of(text) > len(item.group(1)) and (
+            len(text[:indent_of(text)].expandtabs(4)) >= width)
+    else:
+        number = wraps_number(text)
+    return depth == last_depth and bool(last.strip() and text.strip()) and (
+        not one_line and (not is_block_start(text) or number))
+
+
 def markdown_refs(path, ref):
     """The Markdown body with each "ticket NN" outside code and links replaced by ref(NN)."""
     out, found = [], False
@@ -499,12 +537,19 @@ def markdown_refs(path, ref):
         return NUM.sub(lambda n: ref(n.group(0)), m.group(1))
 
     lines = Path(path).read_text().splitlines()
-    for line, code in zip(lines, in_fence(lines)):
-        if not code:
-            parts = INLINE.split(line)  # a code span or link is kept, not text that starts like one: "[x] done"
-            line = "".join(x if INLINE.fullmatch(x) and x.startswith(("`", "[")) else REFS.sub(sub, x)
+    code, i = in_code(lines), 0
+    while i < len(lines):
+        j = i + 1
+        while not code[i] and j < len(lines) and not code[j] and wraps(lines[i], lines[j - 1], lines[j]):
+            j += 1
+        text = "\n".join(lines[i:j])
+        if not code[i]:
+            parts = INLINE.split(text)  # a code span or link is kept, not text that starts like one: "[x] done"
+            # REFS needs a space and ref() gives no newline: the lines stay as they are.
+            text = "".join(x if INLINE.fullmatch(x) and x.startswith(("`", "[")) else REFS.sub(sub, x)
                            for x in parts)
-        out.append(line)
+        out += text.split("\n")
+        i = j
     return "\n".join(out) + "\n" if found else ""
 
 
